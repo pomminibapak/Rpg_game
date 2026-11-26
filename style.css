@@ -27,3 +27,210 @@
 .modal-active img {
     animation: popBounce 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
 }
+
+
+/* ===== TEMA HITAM & ORANYE ===== */
+:root { color-scheme: dark; --orange: #ff8a1f; --orange-bright: #ff9d3d; --panel: #171717; }
+html, body { background: #080808 !important; color: #f5f5f5 !important; }
+body#bg-screen { background-color: #080808 !important; }
+#bg-screen > div:first-child {
+    background: rgba(12,12,12,.94) !important;
+    border-color: rgba(255,138,31,.22) !important;
+}
+#game-box {
+    background: rgba(20,20,20,.96) !important;
+    border: 1px solid rgba(255,138,31,.25) !important;
+    box-shadow: 0 24px 70px rgba(0,0,0,.65), 0 0 28px rgba(255,138,31,.06) !important;
+}
+#story-image { background: #101010 !important; border-color: rgba(255,138,31,.2) !important; }
+#story-text { color: #ededed !important; }
+#player-item { color: #ffad5c !important; }
+#player-hp { color: #ff9d3d !important; }
+#choices-container button {
+    background: linear-gradient(135deg,#252525,#171717) !important;
+    border: 1px solid rgba(255,138,31,.35) !important;
+    color: #f7f7f7 !important;
+}
+#choices-container button:hover { border-color: var(--orange) !important; color: #ffb66f !important; }
+#password-input, input, textarea {
+    background: #101010 !important; border-color: #484848 !important; color: #fff !important;
+}
+#password-input:focus, input:focus, textarea:focus { border-color: var(--orange) !important; }
+#photo-modal, #photo-dua-modal { background-color: rgba(0,0,0,.96) !important; }
+.modal-box { background: #171717 !important; border-color: #3a2a1d !important; }
+#close-modal, #close-photo-dua { background: linear-gradient(90deg,#f97316,#ff9d3d) !important; border-color: #ffad5c !important; }
+#ultah-photo { box-shadow: 0 0 20px rgba(255,138,31,.35) !important; }
+
+/* ===== PEMUTAR MUSIK GAYA STREAMING ===== */
+.music-shell {
+    margin: 18px 0 20px; padding: 18px; border-radius: 22px;
+    background: linear-gradient(155deg,#202020,#111 68%);
+    border: 1px solid rgba(255,145,48,.25);
+    box-shadow: 0 18px 45px rgba(0,0,0,.45);
+    color: #f5f5f5; font-family: inherit;
+}
+.music-topline, .music-bottom, .music-times {
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+}
+.music-eyebrow { color:#ffad5c; font-size:10px; font-weight:900; letter-spacing:.22em; }
+.music-live { color:#aaa; font-size:9px; letter-spacing:.12em; display:flex; align-items:center; gap:6px; }
+.music-live i { width:7px;height:7px;border-radius:50%;background:#ff8a1f;box-shadow:0 0 10px #ff8a1f; }
+.music-main { display:flex; align-items:center; gap:15px; margin:20px 0 18px; }
+.music-art {
+    width:104px;height:104px;flex:0 0 104px;border-radius:17px;
+    display:grid;place-items:center;overflow:hidden;
+    background: radial-gradient(circle at 30% 25%,#ffbd78,#f97316 38%,#702c0b 100%);
+    box-shadow:0 10px 30px rgba(249,115,22,.2);
+}
+.music-art span { font-size:58px; color:#17100b; font-weight:900; }
+.music-track-info { min-width:0; }
+.music-label { color:#aaa;font-size:11px;margin:0 0 5px; }
+.music-track-info h2 { color:#fff;font-size:20px;font-weight:900;line-height:1.2;margin:0;overflow-wrap:anywhere; }
+.music-track-info p:last-child { color:#aaa;font-size:12px;margin:6px 0 0; }
+.music-progress-wrap { margin-top:5px; }
+.music-seek { width:100%;height:5px;accent-color:#ff8a1f;cursor:pointer; }
+.music-times { color:#999;font-size:10px;margin-top:5px; }
+.music-controls { display:flex;align-items:center;justify-content:center;gap:26px;margin:13px 0 18px; }
+.music-icon-btn { color:#ddd;background:transparent;border:0;font-size:20px;padding:8px;cursor:pointer; }
+.music-icon-btn:hover { color:#ff9d3d; }
+.music-play-btn {
+    width:54px;height:54px;border:0;border-radius:50%;background:#ff8a1f;color:#17100b;
+    font-size:22px;font-weight:900;box-shadow:0 5px 22px rgba(255,138,31,.28);cursor:pointer;
+}
+.music-play-btn:active { transform:scale(.94); }
+.music-bottom { border-top:1px solid #333;padding-top:14px; }
+.playlist-toggle { background:#292929;color:#ffad5c;border:1px solid #484848;border-radius:999px;padding:9px 13px;font-size:12px;font-weight:800;cursor:pointer; }
+.playlist-toggle b { display:inline-grid;place-items:center;min-width:19px;height:19px;margin-left:5px;border-radius:50%;background:#ff8a1f;color:#17100b;font-size:10px; }
+.music-hint { color:#888;font-size:10px;text-align:right; }
+.music-playlist { max-height:260px;overflow:auto;margin-top:13px;border-top:1px solid #333;padding-top:7px; }
+.playlist-item { display:flex;align-items:center;gap:12px;width:100%;padding:11px 8px;border:0;border-bottom:1px solid #292929;background:transparent;color:#eee;text-align:left;cursor:pointer;border-radius:9px; }
+.playlist-item:hover, .playlist-item.active { background:#2a211a;color:#ffad5c; }
+.playlist-number { width:22px;color:#888;font-size:11px;text-align:center; }
+.playlist-copy { display:flex;flex-direction:column;gap:3px;flex:1;min-width:0; }
+.playlist-copy strong { font-size:12px;font-weight:800; }
+.playlist-copy small { color:#888;font-size:10px; }
+.playlist-action { color:#ff9d3d;font-size:14px; }
+@media (max-width:380px) {
+    .music-shell { padding:14px; }
+    .music-art { width:84px;height:84px;flex-basis:84px; }
+    .music-art span { font-size:48px; }
+    .music-track-info h2 { font-size:17px; }
+}
+
+/* Paksa seluruh latar cerita tetap hitam, aksen oranye menggantikan palet lama. */
+#bg-screen { background-image: none !important; background: #080808 !important; }
+[class*="text-pink-"], [class*="text-rose-"], [class*="text-purple-"], [class*="text-emerald-"], [class*="text-yellow-"] { color: #ffad5c !important; }
+[class*="border-pink-"], [class*="border-rose-"], [class*="border-purple-"], [class*="border-emerald-"] { border-color: rgba(255,138,31,.4) !important; }
+[class*="bg-pink-"], [class*="bg-rose-"], [class*="bg-purple-"], [class*="bg-emerald-"], [class*="bg-red-"], [class*="bg-cyan-"], [class*="bg-teal-"] { background-color: #21170f !important; }
+
+/* ===== REDESAIN ELEGAN: EDITORIAL MONOCHROME + ORANGE ===== */
+:root { --orange:#e58a35; --orange-bright:#f3a653; --ink:#090909; --surface:#141414; --line:rgba(229,138,53,.22); }
+body#bg-screen { background:#090909!important; background-image:radial-gradient(ellipse at 50% 0%,rgba(229,138,53,.08),transparent 48%)!important; color:#eee!important; font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif; }
+body#bg-screen > div:first-child { padding:17px 22px!important; border-bottom:1px solid var(--line)!important; background:rgba(9,9,9,.94)!important; }
+body#bg-screen > div:first-child > div { background:#151515!important; border:1px solid #29231d!important; border-radius:9px!important; padding:9px 13px!important; letter-spacing:.08em; font-size:10px!important; }
+#game-box { max-width:510px!important; min-height:500px!important; border-radius:5px!important; background:linear-gradient(145deg,#171717,#101010)!important; border:1px solid #30271f!important; box-shadow:0 30px 90px rgba(0,0,0,.72)!important; }
+#story-image { min-height:155px!important; padding:28px 20px!important; background:linear-gradient(120deg,#17130f,#101010 65%)!important; color:#d9954d!important; font-size:11px!important; letter-spacing:.42em; font-weight:700; text-transform:uppercase; }
+#story-image::before,#story-image::after { content:""; width:38px; height:1px; background:#9c642f; display:inline-block; vertical-align:middle; margin:0 16px; }
+#story-container { width:100%; }
+#story-text { color:#dedbd7!important; font-size:15px!important; line-height:1.95!important; letter-spacing:.01em; }
+#choices-container { gap:10px!important; }
+#choices-container button { min-height:48px; border-radius:4px!important; border:1px solid #443323!important; background:#191613!important; color:#eee!important; letter-spacing:.025em; font-weight:600!important; text-align:left!important; padding:14px 17px!important; box-shadow:none!important; }
+#choices-container button:hover { border-color:var(--orange)!important; background:#211910!important; color:#f5b16d!important; }
+#password-input,input,textarea { border-radius:4px!important; border-color:#41362c!important; }
+#photo-modal,#photo-dua-modal { background:rgba(0,0,0,.97)!important; }
+.modal-box { border-radius:5px!important; background:#151515!important; border:1px solid #473523!important; }
+
+/* Pemutar musik sebagai halaman/lembar penuh terpisah */
+#music-player { position:fixed!important; inset:0!important; z-index:10050!important; width:100vw!important; height:100dvh!important; overflow:auto!important; background:radial-gradient(ellipse at 50% 8%,rgba(229,138,53,.13),transparent 42%),#090909!important; display:flex; align-items:center; justify-content:center; padding:22px!important; }
+#music-player.hidden { display:none!important; }
+.music-shell { width:min(100%,470px); margin:0!important; padding:24px!important; border-radius:7px!important; background:#141414!important; border:1px solid #403021!important; box-shadow:0 30px 90px #000!important; }
+.music-overlay-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:30px; padding-bottom:16px; border-bottom:1px solid #30271f; color:#d9954d; font-size:10px; font-weight:800; letter-spacing:.25em; }
+.music-overlay-head button { background:transparent; border:1px solid #624326; color:#f0a45b; padding:9px 17px; border-radius:3px; font-size:11px; letter-spacing:.08em; cursor:pointer; }
+.music-art { border-radius:4px!important; background:linear-gradient(145deg,#d88b3f,#4c2b14)!important; box-shadow:none!important; }
+.music-play-btn { background:#e58a35!important; color:#111!important; box-shadow:none!important; }
+.playlist-toggle { border-radius:3px!important; background:#211a14!important; border-color:#55402a!important; }
+.playlist-item { border-radius:3px!important; }
+
+/* Buku cerita: tampilan arsip/editorial modern */
+#storybook-panel { gap:22px!important; }
+#storybook-panel > div:first-child { text-align:left!important; padding:8px 2px 20px; border-bottom:1px solid #493522; }
+#storybook-panel > div:first-child h2 { font-family:Georgia,serif; font-size:30px!important; font-weight:500!important; letter-spacing:.02em; color:#f0c08d!important; }
+#storybook-panel > div:first-child p:last-child { line-height:1.8; max-width:42ch; }
+#buku-form { background:#131313!important; border:1px solid #33291f!important; border-radius:4px!important; padding:18px!important; }
+#storybook-panel input,#storybook-panel textarea { background:#0b0b0b!important; }
+#storybook-panel button { border-radius:4px!important; }
+#buku-daftar > div { background:#141414!important; border:1px solid #33291f!important; border-radius:4px!important; padding:16px!important; }
+#buku-daftar h4 { font-family:Georgia,serif; font-size:17px; color:#f0c08d!important; }
+#buku-daftar button { color:#e7a15b!important; }
+#buku-pembaca { background:#111!important; border-color:#694728!important; border-radius:4px!important; padding:22px!important; }
+#buku-baca-judul { font-family:Georgia,serif; font-weight:500; color:#f0c08d!important; font-size:25px!important; }
+#buku-baca-isi { font-family:Georgia,serif; font-size:16px!important; line-height:2!important; }
+@media(max-width:480px) { #game-box{min-height:460px!important} #story-image{min-height:125px!important} .music-shell{padding:18px!important} }
+
+/* ===== PERBAIKAN IKON NYAWA ===== */
+#player-hp {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 3px;
+    margin-left: 7px;
+    white-space: nowrap;
+    font-size: 17px !important;
+    line-height: 1.2;
+    letter-spacing: 0 !important;
+    vertical-align: middle;
+}
+
+/* ===== PERBAIKAN PEMUTAR MUSIK UNTUK LAYAR HP ===== */
+#music-player {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior-y: contain;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    padding: max(12px, env(safe-area-inset-top)) 12px max(18px, env(safe-area-inset-bottom)) !important;
+}
+#music-player .music-shell {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 470px !important;
+    min-width: 0 !important;
+    flex: 0 0 auto !important;
+    margin: auto !important;
+    padding: clamp(15px, 4vw, 24px) !important;
+}
+#music-player .music-overlay-head {
+    margin-bottom: clamp(16px, 4vh, 28px) !important;
+}
+#music-player .music-main { min-width: 0; }
+#music-player .music-art { flex-shrink: 0; }
+#music-player .music-track-info { min-width: 0; overflow-wrap: anywhere; }
+#music-player .music-playlist {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-height: min(34vh, 260px) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    padding-bottom: 8px;
+}
+#music-player .playlist-item { min-width: 0; }
+#music-player .playlist-copy { overflow: hidden; }
+#music-player .playlist-copy strong,
+#music-player .playlist-copy small { overflow-wrap: anywhere; }
+@media (max-width: 380px) {
+    #music-player { padding-left: 9px !important; padding-right: 9px !important; }
+    #music-player .music-shell { padding: 14px !important; }
+    #music-player .music-main { gap: 11px !important; }
+    #music-player .music-art { width: 76px !important; height: 76px !important; flex-basis: 76px !important; }
+    #music-player .music-art span { font-size: 40px !important; }
+    #music-player .music-track-info h2 { font-size: 16px !important; }
+    #music-player .music-controls { gap: 18px !important; }
+}

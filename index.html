@@ -6,6 +6,7 @@
     <title>Petualangan Special</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="style.css">
     <style>
         /* CSS Manual untuk kestabilan struktur modal & animasi */
         #photo-modal {
@@ -82,10 +83,10 @@
 
     <div class="bg-slate-900/40 border-b border-slate-800/50 p-4 sticky top-0 backdrop-blur-md z-40 flex justify-between items-center shadow-md">
         <div class="text-xs bg-slate-950/80 border border-slate-800 px-3 py-1.5 rounded-full font-medium">
-            👸: <span id="player-hp" class="tracking-wider text-base">❤️❤️❤️</span>
+            STATUS <span id="player-hp" class="tracking-wider text-base">3 / 3</span>
         </div>
         <div class="text-xs bg-slate-800/80 border border-slate-700 px-3 py-1.5 rounded-full font-medium">
-            🎒 Isi Tas: <span id="player-item" class="text-yellow-400 font-bold">Kosong</span>
+            INVENTARIS <span id="player-item" class="text-yellow-400 font-bold">Kosong</span>
         </div>
     </div>
 
@@ -93,17 +94,18 @@
         <div id="game-box" class="bg-slate-900/80 border border-slate-800 rounded-2xl max-w-md w-full shadow-2xl overflow-hidden flex flex-col min-h-[420px] backdrop-blur-md transition-all duration-300">
             
             <div id="story-image" class="text-6xl md:text-7xl text-center py-6 bg-slate-950/50 border-b border-slate-800/50 min-h-[120px] flex items-center justify-center">
-                🎮
+                JOURNAL OF MEMORIES
             </div>
 
             <div class="p-5 flex-grow flex flex-col justify-between space-y-4">
                 <div id="story-container">
                     <p id="story-text" class="text-base md:text-lg leading-relaxed text-slate-200 justify-center font-normal"></p>
+                    <section id="music-player" class="hidden" aria-label="Pemutar musik"></section>
                 </div>
 
                 <div id="password-container" class="hidden space-y-2">
                     <input type="text" id="password-input" placeholder="Ketik jawaban di sini..." class="w-full bg-slate-950 border border-slate-800 focus:border-pink-500 rounded-xl px-4 py-3 text-slate-100 outline-none transition-colors text-sm font-sans shadow-inner">
-                    <p id="password-error" class="text-red-400 text-xs font-medium hidden">❌ Jawaban salah, coba ingat-ingat lagi yuk!</p>
+                    <p id="password-error" class="text-red-400 text-xs font-medium hidden"> Jawaban salah, coba ingat-ingat lagi yuk!</p>
                 </div>
 
                 <div id="choices-container" class="grid grid-cols-1 gap-2.5 pt-2">
@@ -118,21 +120,21 @@
            
             <div class="animate-bounce w-full bg-white p-3 pb-4 rounded-xl shadow-2xl mb-4 transform ">
                  <h4 class="text-2xl font-black text-pink-500 mb-4 m-10 tracking-wide font-sans">
-                YEYYY KAMU BERHASIL !!! 🎉🎉
+                YEYYY KAMU BERHASIL !!! 
             </h4>
-                <img src="foto.png" alt="Foto Ulang Tahun" class="w-55% h-auto rounded border border-slate-200 object-cover block mx-auto mb-3">
+                <img src="foto.png" alt="Foto Ulang Tahun" class="w-70% h-auto rounded border border-slate-200 object-cover block mx-auto mb-3">
                 <p class="text-slate-800 font-bold text-m tracking-wide font-mono">
-                    ✨ Happy Birthday ✨
+                     Happy Birthday 
                 </p>
                 <p class="text-slate-800 font-bold text-m tracking-wide font-mono">
-                    ✨ Adik Junior ✨
+                     Adik Junior 
                 </p>
             </div>
             <p class="text-s text-slate-400 mb-4 px-2 italic">
                 "Gerbang telah terbuka, petualangan baru di usia barumu dimulai hari ini!"
             </p>
             <button id="close-modal" class="w-full bg-pink-600 hover:bg-pink-700 text-white font-bold py-3 rounded-xl text-xs transition-colors duration-200 cursor-pointer shadow-md active:scale-95 transform font-sans uppercase tracking-wider border border-pink-400">
-                Tutup Bingkai ❌
+                Tutup Bingkai 
             </button>
         </div>
     </div>
@@ -140,7 +142,7 @@
         <div id="photo-dua-modal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(15, 23, 42, 0.96); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 9999; opacity: 0; pointer-events: none; transition: opacity 0.3s ease;">
         <div class="modal-box">
             <h3 class="text-2xl font-black text-yellow-500 mb-4 animate-pulse tracking-wide font-sans">
-                ✨ OUR MOMENTS ✨
+                 OUR MOMENTS 
             </h3>
             
             <div class="w-full bg-white p-3 pb-3 rounded-xl shadow-2xl mb-3 transform relative">
@@ -148,13 +150,13 @@
                 
                               <div class="flex justify-between items-center px-1 mb-2">
                     <button id="prev-slide" class="bg-slate-800 hover:bg-slate-700 text-white w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold active:scale-95 transition-transform">◀</button>
-                    <span class="text-xs text-pink-500 font-bold tracking-wider animate-pulse font-sans">PLAYING... 🎬</span>
+                    <span class="text-xs text-pink-500 font-bold tracking-wider animate-pulse font-sans">PLAYING... </span>
                     <button id="next-slide" class="bg-slate-800 hover:bg-slate-700 text-white w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold active:scale-95 transition-transform">▶</button>
                 </div>
 >
                 
                 <p class="text-slate-800 font-bold text-sm tracking-wide font-mono text-center border-t pt-2 border-slate-100">
-                    ✨ Kebersamaan yang Indah ✨
+                     Kebersamaan yang Indah 
                 </p>
             </div>
             
@@ -162,7 +164,7 @@
                 "Terima kasih sudah menjadi rekan kerja yang baik. Semoga bisa terus bekerja sama di setiap petualangan berikutnya!"
             </p>
             <button id="close-photo-dua" class="w-full bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold py-3 rounded-xl text-xs transition-colors duration-200 cursor-pointer shadow-md active:scale-95 transform font-sans uppercase tracking-wider border border-amber-400">
-                Selesai & Kunci Game 🔒
+                Selesai & Kunci Game 
             </button>
         </div>
     </div>
@@ -173,6 +175,7 @@
     <audio id="bgm-romantis" src="romantis.mp3" preload="auto" loop></audio>
     <audio id="bgm-santai" src="lagu-santai.mp3" loop></audio>
     <audio id="bgm-santai1" src="lagu-santai1.mp3" loop></audio>
+    <audio id="ruang-audio" preload="metadata"></audio>
 
 
 
@@ -183,7 +186,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
         import {
-            getFirestore, collection, addDoc, query, orderBy, limit,
+            getFirestore, collection, addDoc, query, orderBy,
             onSnapshot, serverTimestamp
         } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
         import {
@@ -252,7 +255,7 @@
             document.getElementById("storybook-panel")?.remove();
             storyText.classList.add("hidden");
             choices.innerHTML = "";
-            storyImage.textContent = "📚";
+            storyImage.textContent = "THE STORY ARCHIVE";
 
             const panel = buatElemen("section", "space-y-4");
             panel.id = "storybook-panel";
@@ -260,7 +263,7 @@
             const heading = buatElemen("div", "text-center");
             heading.append(
                 buatElemen("p", "text-xs uppercase tracking-[0.25em] text-pink-300 font-bold", "THIS IS STORY BOOK"),
-                buatElemen("h2", "text-2xl font-black text-white mt-2", "The Special 💢"),
+                buatElemen("h2", "text-2xl font-black text-white mt-2", "The Special"),
                 buatElemen("p", "text-sm text-slate-400 mt-2", "Hey Adik Junior, Selamat Datang dibuku ceritaku, disini aku tulis semua tentangmu. Kamu juga bisa menulis sesuatu jika kamu mau, Nanti pasti aku baca..")
             );
 
@@ -302,7 +305,7 @@
                 counter.textContent = `${textareaIsi.value.length}/10000 karakter`;
             });
 
-            const submit = buatElemen("button", `${kelasTombol} bg-gradient-to-r from-pink-600 to-rose-600 text-white`, "Simpan Cerita ✍️");
+            const submit = buatElemen("button", `${kelasTombol} bg-gradient-to-r from-pink-600 to-rose-600 text-white`, "Simpan Cerita");
             submit.type = "submit";
             const status = buatElemen("p", "text-xs text-slate-400 mt-3", "");
             status.id = "buku-status";
@@ -313,7 +316,7 @@
             const listHeading = buatElemen("div", "flex items-center justify-between gap-2");
             listHeading.append(
                 buatElemen("h3", "text-lg font-bold text-white", "Cerita Yang Pernah Ditulis"),
-                buatElemen("span", "text-xs text-slate-400", "Terbaru")
+                buatElemen("span", "text-xs text-slate-400", "Terlama ke terbaru")
             );
             const list = buatElemen("div", "space-y-2");
             list.id = "buku-daftar";
@@ -333,7 +336,7 @@
             closeReader.addEventListener("click", () => reader.classList.add("hidden"));
             reader.append(readerTitle, readerMeta, readerBody, closeReader);
 
-            const back = buatElemen("button", `${kelasTombol} bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700`, "← Kembali ke Petualangan");
+            const back = buatElemen("button", `${kelasTombol} bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700`, "Kembali ke Petualangan");
             back.type = "button";
             back.addEventListener("click", () => {
                 if (daftarCeritaUnsubscribe) {
@@ -379,13 +382,13 @@
                     });
                     form.reset();
                     counter.textContent = "0/10000 karakter";
-                    setStatus(panel, "Cerita berhasil disimpan! Terima kasih sudah berbagi. ✨");
+                    setStatus(panel, "Cerita berhasil disimpan! Terima kasih sudah berbagi. ");
                 } catch (error) {
                     console.error("Gagal menyimpan cerita:", error);
                     setStatus(panel, "Cerita gagal disimpan. Periksa Firestore Rules dan koneksi Firebase.", true);
                 } finally {
                     submit.disabled = false;
-                    submit.textContent = "Simpan Cerita ✍️";
+                    submit.textContent = "Simpan Cerita";
                 }
             });
 
@@ -414,7 +417,7 @@
                 if (!uidAktif) throw new Error("Identitas anonim belum tersedia.");
 
                 if (daftarCeritaUnsubscribe) daftarCeritaUnsubscribe();
-                const q = query(collection(db, "cerita"), orderBy("createdAt", "desc"), limit(30));
+                const q = query(collection(db, "cerita"), orderBy("createdAt", "asc"));
 
                 daftarCeritaUnsubscribe = onSnapshot(q, (snapshot) => {
                     list.replaceChildren();
@@ -431,7 +434,7 @@
                         const preview = buatElemen("p", "text-sm text-slate-300 mt-2");
                         const rawText = String(data.isi || "");
                         preview.textContent = rawText.length > 120 ? `${rawText.slice(0, 120)}…` : rawText;
-                        const read = buatElemen("button", "mt-3 text-sm font-bold text-pink-300 hover:text-pink-200", "Baca cerita →");
+                        const read = buatElemen("button", "mt-3 text-sm font-bold text-pink-300 hover:text-pink-200", "Baca cerita");
                         read.type = "button";
                         read.addEventListener("click", () => {
                             panel.querySelector("#buku-baca-judul").textContent = data.judul || "Tanpa judul";

@@ -3,11 +3,11 @@
 // ==========================================
 const storyNodes = {
     update: {
-        text: "Hai Adik Junior!\nAkan ada sedikit pembaruan..🐛🐛",
-        illustration: "🛑🚧🛑",
+        text: "Hai Adik Junior!\nAkan ada sedikit pembaruan..",
+        illustration: "",
         bgClass: "bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950",
         choices: [
-            { text: "⚠️⛔❌", nextNode:'welcome', type: 'secondary' }
+            { text: "️", nextNode:'welcome', type: 'secondary' }
         ]
     },
     // === TAMBAHKAN / PERBARUI BAGIAN STORY NODES DI MAIN.JS ===
@@ -19,98 +19,97 @@ const storyNodes = {
         room: "PROLOGUE",
         text: "Selamat datang di sebuah bangunan tua yang menyimpan banyak potongan memori khusus untukmu...<br><br>Di tengah lorong, terdapat sebuah <strong>Lift Tua</strong> ber dinding cermin yang tampaknya masih berfungsi dengan baik.<br><br>Apakah kamu siap menjelajahi setiap lantainya?",
         choices: [
-            { text: "🛗 Masuk ke Dalam Lift", targetNode: "liftUtama" }
+            { text: " Masuk ke Dalam Lift", targetNode: "liftUtama" }
         ]
     },
 
     welcome1: {
         text: "Hai Adik Junior!\nAda sebuah petualangan kecil yang menantimu hari ini.\n\n Apakah kamu bersedia bermain?",
-        illustration: "🍬🚥🎳",
+        illustration: "",
         bgClass: "bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950",
         choices: [
-            { text: "Bersedia🚀", nextNode: 'welcome', type: 'primary' },
-            { text: "Males ah !!🥵", nextNode: 'tolak', type: 'secondary' }
+            { text: "Bersedia", nextNode: 'welcome', type: 'primary' },
+            { text: "Males ah !!", nextNode: 'tolak', type: 'secondary' }
         ]
     },
     tolak: {
-        text: "\n\n\nYah!!! Ayo dong Mau main?🤗🤗",
-        illustration: "🎪🎠⚔️",
+        text: "\n\n\nYah!!! Ayo dong Mau main?",
+        illustration: "️",
         bgClass: "bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950",
         choices: [
-            { text: "Baiklah🚀", nextNode: 'welcome', type: 'primary' }
+            { text: "Baiklah", nextNode: 'welcome', type: 'primary' }
         ]
     },
     welcome: {
         text: "\n\nSebelum melanjutkan petualangan, ada pertanyaan untukmu..\n\n Siapakah yang memberimu game ini?",
-        illustration: "🕵️‍♂️✨<br><span class='text-xs text-slate-400 font-sans block mt-2'>[ Akses Terkunci ]</span>",
+        illustration: "️‍️<br><span class='text-xs text-slate-400 font-sans block mt-2'>[ Akses Terkunci ]</span>",
         isPasswordNode: true,
         passwordCorrectNode: 'sandiBenar',
         correctPassword: "mislah",
         bgClass: "bg-slate-950",
     },
     sandiBenar: {
-        text: "\n\n\n===Jawaban kamu benar===",
-        illustration: "👏🔐<br><span class='text-sm text-pink-400 font-bold block mt-2'>AKSES DIBUKA!</span>",
+        text: "\n\n=============================\n =========S U C C E S S=========\n=============================\n\n\n===Jawaban kamu benar===",
+        illustration: "<br><span class='text-sm text-pink-400 font-bold block mt-2'>AKSES DIBUKA!</span>",
         bgClass: "bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950",
         choices: [
-            { text: "Lanjut 🚀", nextNode: 'monoLog', type: 'primary' }
+            { text: "Lanjut ", nextNode: 'monoLog', type: 'primary' }
         ]
     },
     monoLog: {
-        text: "🛡️Gerbang Memori yang Terkunci🔐\n\nSelamat datang di sebuah ruang kecil berisikan petualangan, tempat di mana setiap sudutnya menyimpan potongan memori yang sengaja disimpan, khusus untukmu.\nApakah kamu siap menyelesaikan misinya?",
-        illustration: "⚔️💫💢",
+        text: "️Gerbang Memori yang Terkunci\n\nSelamat datang di sebuah ruang kecil berisikan petualangan, tempat di mana setiap sudutnya menyimpan potongan memori yang sengaja disimpan, khusus untukmu.\n\nDi depanmu ada ruangan penuh rahasia. Tugasmu sederhana,  jelajahi setiap sudutnya, hidupkan melodinya, dan temukan petunjuk tersembunyi untuk menyelesaikan misi ini.\n\nDi balik gerbang utama yang terkunci, sesuatu akan mengejutkanmu..\n\nApakah kamu siap menyelesaikan misinya?",
+        illustration: "️",
         bgClass: "bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950",
         choices: [
-            { text: "Mulai Petualangan 🚀", nextNode: 'start', type: 'primary' }
+            { text: "Mulai Petualangan ", nextNode: 'start', type: 'primary' }
         ]
     },
     
     start: {
-        text: "Pada suatu hari kamu terbangun disebuah ruangan. Udara terasa dingin dan lembab.\n\nDi depanmu ada pintu keluar, tapi hati-hati, langkah yang salah bisa berakibat fatal.",
-        illustration: "🛏️🌑❓",
+        text: "Pada suatu hari kamu terbangun disebuah ruangan. Udara terasa dingin dan berbau besi.\n\nDi depanmu ada beberapa jalan, tapi hati-hati, langkah yang salah bisa berakibat fatal.",
+        illustration: "️",
         bgClass: "bg-gradient-to-br from-slate-950 via-gray-900 to-slate-950",
         choices: [
-            { text: "Masuk ke pintu sebelah kiri🚪", nextNode: 'kamarMandiMisterius', type: 'secondary' },
+            { text: "Masuk ke pintu sebelah kiri", nextNode: 'kamarMandiMisterius', type: 'secondary' },
            
-            { text: "Mendekati cermin besar di dinding 🪞", nextNode: 'jebakanCermin', type: 'secondary' },
-            { text: "Langsung menuju pintu keluar 🚪", nextNode: 'pilihanLorong', type: 'secondary' }
+            { text: "Mendekati cermin besar di dinding ", nextNode: 'jebakanCermin', type: 'secondary' },
+            { text: "Langsung menuju pintu keluar ", nextNode: 'pilihanLorong', type: 'secondary' }
         ]
     },
     cariKunci: {
-        text: "Untuk Membuka gerbang kamu membutuhkan Kunci kuno.\n\nCoba telusuri setiap ruangan dan temukan petunjuknya.\nSimpan kunci kedalam tas dan kembali ke gerbang utama.",
-        illustration: "🎯⚒️🗄️",
+        text: "Untuk Membuka gerbang kamu membutuhkan Kunci kuno.\nUntuk mencari kunci ada beberapa petunjuk di ruangan tertentu.\n\nCoba telusuri setiap ruangan dan temukan petunjuknya.\nSimpan kunci kedalam tas dan kembali ke gerbang utama.",
+        illustration: "️️",
         bgClass: "bg-gradient-to-br from-slate-950 via-gray-900 to-slate-950",
         choices: [
-            { text: "Telusuri ruangan🚪", nextNode: 'pilihanLorong', type: 'secondary' }
+            { text: "Telusuri ruangan", nextNode: 'pilihanLorong', type: 'secondary' }
         ]
     },
     pilihanLorong: {
         text: "Kamu melangkah keluar. Di depanmu ada lorong yang bercabang. Ke mana kamu ingin melangkah sekarang?",
-        illustration: "🛣️🎃🗺️",
+        illustration: "️️",
         bgClass: "bg-gradient-to-br from-slate-950 via-gray-900 to-slate-950",
         choices: [
-            { text: "Masuk ke ruang santai🧋", nextNode: 'ruangSantai', type: 'danger' },
-            { text: " Buka pintu besi berkarat🕸️", nextNode: 'ruangJebakan', type: 'danger' },
-            { text: " Keluar menuju gerbang utama ⚔️", nextNode: 'pintuKeluar', type: 'danger' },
-            { text: "Kembali ke ruangan utama 🚪", nextNode: 'start', type: 'secondary' }
+            { text: "Masuk ke ruang santai", nextNode: 'ruangSantai', type: 'danger' },
+            { text: " Buka pintu besi berkarat️", nextNode: 'ruangJebakan', type: 'danger' },
+            { text: " Keluar menuju gerbang utama ️", nextNode: 'pintuKeluar', type: 'danger' },
+            { text: "Kembali ke ruangan utama ", nextNode: 'start', type: 'secondary' }
         ]
     },
     
     ruangSantai: {
-        text: "Kamu memasuki ruang santai. Di sini terdapat meja, buku cerita dan pemutar musik tua yang berdebu.\n Coba menyalakan musik, agar susana lebih tenang 💫",
-        illustration: "🍿🎹📀",
+        text: "Kamu memasuki ruang santai. Di sini terdapat meja, sofa empuk dan pemutar musik tua yang berdebu.\n Coba menyalakan musik, agar susana lebih tenang ",
+        illustration: "",
         bgClass: "bg-gradient-to-br from-slate-950 via-gray-900 to-slate-950",
         choices: [
-            { text: "Putar !! ▶️", nextNode: 'aksiPutarMusik', type: 'danger' },
-            { text: "Baca Buku Cerita 📕", nextNode: 'halamanBukuCerita', type: 'danger' },
-            { text: " Keluar menuju lorong 🛣️", nextNode: 'pilihanLorong', type: 'secondary' }
-        
+            { text: "Buka Buku Cerita", nextNode: 'halamanBukuCerita', type: 'primary' },
+            { text: "Masuk ke Ruang Musik", nextNode: 'bukaRuangMusik', type: 'primary' },
+            { text: "Keluar menuju lorong ️", nextNode: 'pilihanLorong', type: 'secondary' }
         ]
     },
     
     ruangSantaiMusikOn: {
-        text: "Musik sudah dinyalakan,\n  Selamat menikmati musik santai .. 🎶\n\nCoba  dengerin lagunya ya, aku sudah simpan kamu dilagu ini agar kamu tetap abadi..😱\nCoba putar musik 2",
-        illustration: "🎶🎊✨",
+        text: "Musik sudah dinyalakan,\n  Selamat menikmati musik santai .. \n\nCoba  dengerin lagunya ya, aku sudah simpan kamu dilagu ini agar tetap abadi..\nCoba putar musik 2",
+        illustration: "",
         bgClass: "bg-gradient-to-br from-slate-950 via-gray-900 to-slate-950",
         choices: [
               {text: "Putar musik 2 ▶️", nextNode: 'aksiPutarMusik1', type: 'danger' },
@@ -119,8 +118,8 @@ const storyNodes = {
         ]
     },
     ruangSantaiMusikOn1: {
-        text: "Musik sudah dinyalakan,\n  Selamat mendengarkan..🎧 🎶\nlirik dilagu ini sesuai banget. berharap tiba tiba kamu kirim pesan tengah malam, walaupun itu ngga akan mungkin..✨\n",
-        illustration: "🎧🏝️✨",
+        text: "Musik sudah dinyalakan,\n  Selamat mendengarkan.. \nAwalnya aku ingin simpan lagu kesukaan kamu disini, agar aku bisa selalu ingat, nanti kasih tau ya lagu favoritnya apa.\n",
+        illustration: "️",
         bgClass: "bg-gradient-to-br from-slate-950 via-gray-900 to-slate-950",
         choices: [
             { text: "Matikan musik ⏹️", nextNode: 'aksiStopMusik1', type: 'danger' }
@@ -130,24 +129,24 @@ const storyNodes = {
     
     ruangJebakan: {
         text: "*BRAAAKK!!*\nPintu besi di belakangmu tertutup keras dan terkunci otomatis! Ruangan ini sangat sempit, dingin, dan remang-remang.\nDi depanmu hanya ada tiga tombol, kamu harus segera keluar!",
-        illustration: "🧟🍃🪵",
+        illustration: "",
         bgClass: "bg-gradient-to-br from-slate-950 via-gray-900 to-slate-950",
         choices: [
-            { text: "🔴 Tekan Tombol Merah",
+            { text: " Tekan Tombol Merah",
             type:'danger', nextNode: "jebakanDalam" },
-            { text: "🟢 Tekan Tombol Hijau", nextNode: "jebakanZonk",
-            type:'danger'},
-            { text: "🔵 Tekan Tombol Biru",
+            { text: " Tekan Tombol Hijau", nextNode: "jebakanZonk",
+            takeDamage:true, type:'danger'},
+            { text: " Tekan Tombol Biru",
             type:'danger',
             nextNode: "jebakanZonk2" },
-            { text: "Kembali ke lorong 🛤️", nextNode: "pilihanLorong", type:'secondary'}
+            { text: "Kembali ke lorong ️", nextNode: "pilihanLorong", type:'secondary'}
         ]
     },
 
     // A. Kondisi Jika Selamat / Lolos
     jebakanDalam: {
-        text: "*KLIK... BZZZT*\n Pintu besi berkarat di belakangmu perlahan bergeser semakin jauh, kamu terkurung semakin dalam di ruangan hampa.\nAda pertanyaan yang bisa menyelamatkanmu dari ruangan ini.\n\n 'Suatu hari kita pernah berkunjung ke rumah teman kerja kita (cikande permai), sore itu hujan sangat deras, saat akan pulang jalanan banjir dan kita harus lewat jalan kecil,\n Apakah kamu ingat ke rumah siapa saat itu?\n🔑: 'Nama lengkap'",
-        illustration: "🕸️🍃🚧",
+        text: "*KLIK... BZZZT*\n Pintu besi berkarat di belakangmu perlahan bergeser semakin jauh, kamu terkurung semakin dalam di ruangan hampa.\nAda pertanyaan yang bisa menyelamatkanmu dari ruangan ini.\n\n 'Suatu hari kita pernah berkunjung ke rumah teman kerja kita (cikande permai), sore itu hujan sangat deras, saat akan pulang jalanan banjir dan kita harus lewat jalan kecil,\n Apakah kamu ingat ke rumah siapa saat itu?\n: 'Nama lengkap'",
+        illustration: "️",
         isPasswordNode: true,
         passwordCorrectNode: 'sandiBenar1',
         correctPassword: "afri lestari",
@@ -155,181 +154,184 @@ const storyNodes = {
         
     },
         sandiBenar1: {
-        text: "\nJawaban kamu tepat,😁\nSejak momen itu, aku sadar ternyata kamu teman kerja yang seru dan menyenangkan.\n\nSekarang kamu bisa keluar dari ruangan ini. \n\n[Petunjuk]\n-Cari kunci kuno untuk membuka gerbang utama,\nCari disekitar ruang ini.",
-        illustration: "💫🔑🍃",
+        text: "\nJawaban kamu tepat, ternyata kamu masih ingat\nSejak momen itu, aku sadar ternyata kamu teman kerja yang seru dan menyenangkan.\n\nSekarang kamu bisa keluar dari ruangan ini. \n\n[Petunjuk]\n-Cari kunci kuno untuk membuka gerbang utama, Kunci kuno tersimpan dilaci rahasia.\nCari disekitar ruang ini.",
+        illustration: "",
         bgClass: "bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950",
         choices: [
-            { text: "Keluar ruangan, dan mencari kunci🔑", nextNode: 'ruangJebakan', type: 'primary' }
+            { text: "Keluar ruangan, dan mencari kunci", nextNode: 'ruangJebakan', type: 'primary' }
         ]
     },
     // B. Kondisi Jika Zonk / Gagal
     jebakanZonk: {
-        text: "*TIIIT... TIIIT... TIIIT!*\nAlarm berbunyi nyaring! Terdengar suara tawa misterius yang menggema di langit-langit, dan ruangan menjadi gelap gulita! Kamu panik dan pingsan karena ketakutan...\n",
-        illustration: "👻🌚💢",
+        text: "*TIIIT... TIIIT... TIIIT!*\nAlarm berbunyi nyaring! Terdengar suara tawa misterius yang menggema di langit-langit, dan ruangan menjadi gelap gulita! Kamu panik dan pingsan karena ketakutan...\n(1 Nyawa hilang)",
+        illustration: "",
         bgClass: "bg-gradient-to-br from-slate-950 via-gray-900 to-slate-950",
-        type:'danger',
+        takeDamage:true, type:'danger',
         choices: [
-            { text: "Coba Bangkit Kembali🕹️", nextNode: "ruangJebakan" }
+            { text: "Coba Bangkit Kembali️", nextNode: "ruangJebakan" }
         ]
     },
     
     jebakanZonk2: {
-        text: "*TIIIT... TIIIT... TIIIT!*\nTiba tiba pintu rahasia terbuka dan terdapat laci didalamnya.\n Eitss!! untuk membuka laci ada satu pertanyaan untuk mu..\n\n'Barang apa yang pernah kamu beri untuk pemilik game ini?'\n 🔑: 'Dua kata'",
-        illustration: "✨🧋🌟",
+        text: "*TIIIT... TIIIT... TIIIT!*\nTiba tiba pintu rahasia terbuka dan terdapat laci didalamnya.\n Eitss!! untuk membuka laci ada satu pertanyaan untuk mu..\n\n'Barang apa yang pernah kamu beri untuk pemilik game ini?'\n : 'Dua kata'",
+        illustration: "",
         isPasswordNode: true,
         passwordCorrectNode: 'sandiBenar2',
         correctPassword: "botol minum",
         bgClass: "bg-gradient-to-br from-slate-950 via-gray-900 to-slate-950"
     },
     sandiBenar2: {
-        text: "\nBerhasil, jawaban yang tepat. \nApapun alasan kamu kasih itu, aku tetap senang dan akan menjaganya. Terima kasih banyak ya..🙃"
-        illustration: "👏🔐<br><span class='text-sm text-pink-400 font-bold block mt-2'>SUCCESS!!</span>",
+        text: "\nBerhasil, jawaban yang tepat. \n\nHmm, sebenarnya aku tidak tau alasan kenapa kamu kasih aku barang itu, mungkin karena kasihan ya..\ntapi aku tetap senang dan akan menjaganya ko. Terima kasih banyak ya..\n\nBaiklah Kamu sekarang dapat membuka laci itu.",
+        illustration: "<br><span class='text-sm text-pink-400 font-bold block mt-2'>SUCCESS!!</span>",
         bgClass: "bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950",
         choices: [
-            { text: "Buka laci 🧲", type:'primary', nextNode: "periksaLaci" } // Dihukum kembali ke lorong awal
+            { text: "Buka laci ", type:'primary', nextNode: "periksaLaci" } // Dihukum kembali ke lorong awal
         ]
     },
     kamarMandiMisterius: {
         text: "Kamu masuk ke ruangan gelap berbau lembap. Ada tetesan air yang ritmis: 'tik... tik... tik...'. \nDi depan ada kotak kado hijau dan wastafel tua. Ayo periksa..",
-        illustration: "💧🧼📦",
+        illustration: "",
         bgClass: "bg-gradient-to-br from-slate-900 via-emerald-950/20 to-slate-950",
         choices: [
-            { text: "Buka kotak kado hijau itu 🎁", nextNode: 'jebakanKado', type: 'danger' },
-            { text: "Selidiki wastafel yang bergetar 💧", nextNode: 'jebakanAir', type: 'danger' },
-            { text: "Gak nyaman, kembali ke ruangan utama 🏃‍♂️", nextNode: 'start', type: 'secondary' }
+            { text: "Buka kotak kado hijau itu ", nextNode: 'jebakanKado', type: 'danger' },
+            { text: "Selidiki wastafel yang bergetar ", nextNode: 'jebakanAir', type: 'danger' },
+            { text: "Gak nyaman, kembali ke ruangan utama ‍️", nextNode: 'start', type: 'secondary' }
         ]
     },
     jebakanKado: {
-        text: "Saat kamu membuka kado, sesuatu yang tajam melompat! Kamu terpeleset dan jatuh terjerembab! Sakit sekali... \n.\n\n[Petunjuk]\n-Pergi ke gerbang utama, cari petunjuk lain-",
-        illustration: "🤡💥💔",
+        text: "Saat kamu membuka kado, sesuatu yang tajam melompat! Kamu terpeleset dan jatuh terjerembab! Sakit sekali... \n(1 Nyawa Hilang).\n\n[Petunjuk]\n-Pergi ke gerbang utama, cari petunjuk lain-",
+        illustration: "",
         bgClass: "bg-gradient-to-br from-red-950/30 via-slate-950 to-slate-950",
-        
-        choices: [{ text: "Bangun dan kembali ke tengah ruangan 🏃‍♂️", nextNode: 'kamarMandiMisterius', type: 'secondary' }]
+        takeDamage: true,
+        choices: [{ text: "Bangun dan kembali ke tengah ruangan ‍️", nextNode: 'kamarMandiMisterius', type: 'secondary' }]
     },
     jebakanAir: {
-        text: "Saat kamu mendekat, kabel listrik yang terkelupas di wastafel menyambar jarimu! BZZZT! Kamu terlempar ke dinding.",
-        illustration: "⚡💔😱",
+        text: "Saat kamu mendekat, kabel listrik yang terkelupas di wastafel menyambar jarimu! BZZZT! Kamu terlempar ke dinding! \n(1 Nyawa Hilang).",
+        illustration: "",
         bgClass: "bg-gradient-to-br from-red-950/30 via-slate-950 to-slate-950",
-        
-        choices: [{ text: "Merangkak kembali ke tengah ruangan 🏃‍♂️", nextNode: 'kamarMandiMisterius', type: 'secondary' }]
+        takeDamage: true,
+        choices: [{ text: "Merangkak kembali ke tengah ruangan ‍️", nextNode: 'kamarMandiMisterius', type: 'secondary' }]
     },
     jebakanCermin: {
-        text: "Kamu berdiri di depan cermin aneh!, Tiba-tiba muncul tangan dari dalam cermin dan menarik kerah bajumu, dadamu menjadi sesak karena kaget.\n\n[perunjuk]\n-Pergi ke gerbang utama dan cari petunjuk berikutnya-",
-        illustration: "🪞😨🧟",
+        text: "Kamu berdiri di depan cermin aneh!, Tiba-tiba muncul tangan dari dalam cermin dan menarik kerah bajumu, dadamu menjadi sesak karena kaget! \n(1 Nyawa Hilang).\n\n[perunjuk]\n-Pergi ke gerbang utama dan cari petunjuk berikutnya-",
+        illustration: "",
         bgClass: "bg-gradient-to-br from-purple-950/30 via-slate-950 to-slate-950",
-        
-        choices: [{ text: "Menjauh dari cermin dan kembali ke tengah ruangan 🏃‍♂️", nextNode: 'start', type: 'secondary' }]
+        takeDamage: true,
+        choices: [{ text: "Menjauh dari cermin dan kembali ke tengah ruangan ‍️", nextNode: 'start', type: 'secondary' }]
     },
     periksaLaci: {
-        text: "Kamu dengan hati-hati membuka laci. Di dalamnya tergeletak sebuah 'Kunci kuno Berdebu🗝️'. Sepertinya ini hari keberuntunganmu.",
-        illustration: "🔑✨🧳",
+        text: "Kamu dengan hati-hati membuka laci. Di dalamnya tergeletak sebuah 'Kunci kuno Berdebu️'. Sepertinya ini hari keberuntunganmu.",
+        illustration: "",
         item: "Kunci Kuno",
         bgClass: "bg-gradient-to-br from-purple-950/40 via-slate-950 to-pink-950/40",
-        choices: [{ text: "Simpan kunci dan kembali ke lorong🏃‍♂️", nextNode: 'pilihanLorong', type: 'primary' }]
+        choices: [{ text: "Simpan kunci dan kembali ke lorong‍️", nextNode: 'pilihanLorong', type: 'primary' }]
     },
     pintuKeluar: {
         text: "Kamu tiba di depan gerbang raksasa yang dijaga oleh naga es membeku. Di sebelah kanan gerbang terdapat sebuah tombol merah besar bertuliskan 'OPEN', dan di tengahnya ada lubang kunci kuno. Apa yang akan kamu lakukan?",
-        illustration: "🐲🚪🚨",
+        illustration: "",
         bgClass: "bg-gradient-to-br from-cyan-950/40 via-slate-950 to-slate-950",
         choices: [
-            { text: "Tekan tombol merah 'OPEN' 🚨", nextNode: 'jebakanTombol', type: 'danger' },
-            { text: "Periksa mata naga es yang berkilau 👁️", nextNode: 'jebakanNaga', type: 'danger' },
-            { text: "Buka gerbang dengan Kunci Kuno 🔑", requiredItem: "Kunci Kuno", nextNode: 'tekaTekiGerbang', type: 'danger' },
-            { text: "Coba dobrak paksa gerbangnya 💔", nextNode: 'endingGagal', type: 'danger' },
-            { text: "Coba cara lain🏃‍♂️", nextNode: 'cariKunci', type: 'secondary' }
+            { text: "Tekan tombol merah 'OPEN' ", nextNode: 'jebakanTombol', type: 'danger' },
+            { text: "Periksa mata naga es yang berkilau ️", nextNode: 'jebakanNaga', type: 'danger' },
+            { text: "Buka gerbang dengan Kunci Kuno ", requiredItem: "Kunci Kuno", nextNode: 'tekaTekiGerbang', type: 'danger' },
+            { text: "Coba dobrak paksa gerbangnya ", nextNode: 'endingGagal', type: 'danger' },
+            { text: "Coba cara lain‍️", nextNode: 'cariKunci', type: 'secondary' }
         ]
     },
     jebakanTombol: {
-        text: "Kamu menekan tombol merah itu. TIT! Tiba-tiba lantai di bawahmu terbuka dan menyemburkan gas beracun! Kamu terbatuk-batuk hebat dan pandanganmu mengabur sebelum berhasil melompat mundur!",
-        illustration: "🚨☢️🤮",
+        text: "Kamu menekan tombol merah itu. TIT! Tiba-tiba lantai di bawahmu terbuka dan menyemburkan gas beracun! Kamu terbatuk-batuk hebat dan pandanganmu mengabur sebelum berhasil melompat mundur! (1 Nyawa Hilang).",
+        illustration: "️",
         bgClass: "bg-gradient-to-br from-red-950/40 via-slate-950 to-slate-950",
-        choices: [{ text: "Kembali berdiri 🏃‍♂️", nextNode: 'pintuKeluar', type: 'secondary' }]
+        takeDamage: true,
+        choices: [{ text: "Kembali berdiri ‍️", nextNode: 'pintuKeluar', type: 'secondary' }]
     },
     jebakanNaga: {
-        text: "Saat kamu mendekati patung naga es, matanya menyala biru terang! Naga itu menghembuskan hawa es super dingin tepat ke arahmu! Tubuhmu membeku sesaat dan menjadi sangat lemas!.\n\n [Petunjuk]\n-Mendengarkan musik agar susana menjadi santai- disana ada petunjuk berikutnya.",
-        illustration: "🐲❄️🥶",
+        text: "Saat kamu mendekati patung naga es, matanya menyala biru terang! Naga itu menghembuskan hawa es super dingin tepat ke arahmu! Tubuhmu membeku sesaat dan menjadi sangat lemas! \n(1 Nyawa Hilang).\n\n [Petunjuk]\n-Mendengarkan musik agar susana menjadi santai- disana ada petunjuk berikutnya.",
+        illustration: "️",
         bgClass: "bg-gradient-to-br from-blue-950/50 via-slate-950 to-slate-950",
-        choices: [{ text: "Mundur menjauhi naga🏃‍♂️", nextNode: 'pintuKeluar', type: 'secondary' }]
+        takeDamage: true,
+        choices: [{ text: "Mundur menjauhi naga‍️", nextNode: 'pintuKeluar', type: 'secondary' }]
     },
     tekaTekiGerbang: {
-        text: "Kunci masuk dengan pas. KLIK. Namun, layar digital menyala : \n'Masukkan Kode PIN' \n\n 🔑 : Tanggal Spesial kamu.. (ddmmyyyy)",
-        illustration: "🔢🔐🚪",
+        text: "Kunci masuk dengan pas. KLIK. Namun, layar digital menyala : \n'Masukkan Kode PIN' \n\n  : Tanggal Spesial kamu.. (ddmmyyyy)",
+        illustration: "",
         bgClass: "bg-gradient-to-br from-cyan-950/50 via-slate-950 to-pink-950/20",
         isPasswordNode: true,
         passwordCorrectNode: 'endingSukses',
         correctPassword: "20072003"
     },
     endingGagal: {
-        text: "Kamu gagal mendobrak pintu. Penjaga gerbang menertawakanmu. Kamu harus mencoba lagi.\n\n[Petunjuk]\n-Cari tombol pintu besi dan masuk kedalamnya-",
-        illustration: "🙀💥🚪",
+        text: "Kamu gagal mendobrak pintu. Penjaga gerbang menertawakanmu. Kamu harus mencoba lagi.\n(1 Nyawa hilang)\n\n[Petunjuk]\n-Cari tombol pintu besi dan masuk kedalamnya-",
+        illustration: "",
+        takeDamage : true,
         bgClass: "bg-gradient-to-br from-red-950/30 via-slate-950 to-slate-950",
-        choices: [{ text: "Mundur kembali ke depan gerbang 🏃‍♂️", nextNode: 'pintuKeluar', type: 'secondary' }]
+        choices: [{ text: "Mundur kembali ke depan gerbang ‍️", nextNode: 'pintuKeluar', type: 'secondary' }]
     },
     endingSukses: {
-        text: "🎉🎉 BIP! BIP! PIN Benar!\n Gerbang terbuka luas! \nCahaya terang menyinarimu, seluruh ruangan dipenuhi konfeti yang indah. \n Selamat! Kamu berhasil menyelesaikan misi ini!\nDan SELAMAT ULANG TAHUN Yang Ke 23 Adik Junior! 🎂✨\n Semoga harimu selalu menyenangkan dan penuh kebahagiaan! \n Dengerin dulu lagunya yaa, sambil pikir-pikir besok mau teraktir apa..😁",
-        illustration: "🏰🎈🎁",
+        text: " BIP! BIP! PIN Benar!\n Gerbang terbuka luas! \nCahaya terang menyinarimu, seluruh ruangan dipenuhi konfeti yang indah. \n Selamat! Kamu berhasil menyelesaikan misi ini!\nDan SELAMAT ULANG TAHUN Yang Ke 23 Adik Junior! \n Semoga harimu selalu menyenangkan dan penuh kebahagiaan! \n Dengerin dulu lagunya yaa, sambil pikir-pikir besok mau teraktir apa..",
+        illustration: "",
         bgClass: "bg-gradient-to-br from-pink-950/50 via-slate-950 to-yellow-950/30"
     },
     halamanSurat: {
-        text: "Hey Adik Junior..\nSelamat ulang tahun ya! \nDi hari yang luar biasa ini, aku berdoa semoga kamu selalu diberikan kesehatan, kebahagiaan yang luar biasa, dan semangat untuk terus meraih semua mimpimu.\nSemoga tahun ini membawa banyak cerita indah untukmu, tawa yang tulus, dan ketenangan di setiap langkahmu.\nTetap semangat kerja dan kuliahnya.🌱\nTerima kasih sudah menjadi teman kerja yang luar biasa selama ini. \nJadilah dirimu sendiri yang selalu hebat. \nBerbahagialah hari ini dan seterusnya!✨✨\nSenang bisa mendengar dan berbagi cerita denganmu, banyak cerita yang ingin aku tulis disini sebenarnya, tapi sepertinya itu tidak perlu.\nSenang bisa kenal denganmu😨\n\nSekali lagi Selamat ulang tahun ya, maaf tidak bisa kasih hadiah apa-apa, semoga doa-doa terbaiknya cepat terwujud, aamiin..✨✨\nTetaplah menjadi sosok yang ceria, humble, dan menginspirasi.\n\nCheers for another great year ahead, Happy Birthday! Adik Junior 🎊🎊",
-        illustration: "✉️🌟🎈",
+        text: "Hey Adik Junior..\nSelamat ulang tahun ya! \nDi hari yang luar biasa ini, aku berdoa semoga kamu selalu diberikan kesehatan, kebahagiaan yang luar biasa, dan semangat untuk terus meraih semua mimpimu.\nSemoga tahun ini membawa banyak cerita indah untukmu, tawa yang tulus, dan ketenangan di setiap langkahmu.\nTetap semangat kerja dan kuliahnya.\nTerima kasih sudah menjadi teman kerja yang luar biasa selama ini. \nJadilah dirimu sendiri yang selalu hebat. \nBerbahagialah hari ini dan seterusnya!\nSenang bisa mendengar dan berbagi cerita denganmu, banyak cerita yang ingin aku tulis disini sebenarnya, tapi sepertinya itu tidak perlu.\nSenang bisa kenal denganmu\n\nSekali lagi Selamat ulang tahun ya, maaf tidak bisa kasih hadiah apa-apa, semoga doa-doa terbaiknya cepat terwujud, aamiin..\nTetaplah menjadi sosok yang ceria, humble, dan menginspirasi.\n\nCheers for another great year ahead, Happy Birthday! Adik Junior ",
+        illustration: "️",
         bgClass: "bg-gradient-to-br from-rose-950/60 via-slate-950 to-pink-950/60",
         choices: [
-            { text: "✨ Lihat Ini ✨", nextNode: 'showFotoBerdua', type: 'cheat' }
+            { text: " Lihat Ini ", nextNode: 'showFotoBerdua', type: 'cheat' }
         ]
     },
     pilihanGamePenutup: {
-        text: "Sebelum perjalanan ini benar-benar berakhir, apakah kamu bersedia bermain satu game penutup yang santai dan menyenangkan untuk menguji keberuntunganmu hari ini? 🎲✨",
-        illustration: "❓🔮🎮",
+        text: "Sebelum perjalanan ini benar-benar berakhir, apakah kamu bersedia bermain satu game penutup yang santai dan menyenangkan untuk menguji keberuntunganmu hari ini? ",
+        illustration: "",
         bgClass: "bg-gradient-to-br from-purple-950/40 via-slate-950 to-slate-950",
         choices: [
-            { text: "Ya, Bersedia! 🎮", nextNode: 'gamePenutupMulai', type: 'primary' },
-            { text: "Tidak, Langsung Selesai 🏁", nextNode: 'theEndNode', type: 'secondary' }
+            { text: "Ya, Bersedia! ", nextNode: 'gamePenutupMulai', type: 'primary' },
+            { text: "Tidak, Langsung Selesai ", nextNode: 'theEndNode', type: 'secondary' }
         ]
     },
     gamePenutupMulai: {
-        text: "Selamat datang di Kotak Keberuntungan! 🎁✨\nDi depanmu ada 3 kotak hadiah misterius. Salah satu kotak berisi Berkah Utama Hari Ini! Pilih satu kotak yang paling menarik hatimu:",
-        illustration: "📦📦📦",
+        text: "Selamat datang di Kotak Keberuntungan! \nDi depanmu ada 3 kotak hadiah misterius. Salah satu kotak berisi Berkah Utama Hari Ini! Pilih satu kotak yang paling menarik hatimu:",
+        illustration: "",
         bgClass: "bg-gradient-to-br from-amber-950/30 via-slate-950 to-pink-950/20",
         choices: [
-            { text: "Pilih Kotak Kiri 🛍️", nextNode: 'hadiahKotak1', type: 'cheat' },
-            { text: "Pilih Kotak Tengah 🎁", nextNode: 'hadiahKotak2', type: 'cheat' },
-            { text: "Pilih Kotak Kanan 🎀", nextNode: 'hadiahKotak3', type: 'cheat' }
+            { text: "Pilih Kotak Kiri ️", nextNode: 'hadiahKotak1', type: 'cheat' },
+            { text: "Pilih Kotak Tengah ", nextNode: 'hadiahKotak2', type: 'cheat' },
+            { text: "Pilih Kotak Kanan ", nextNode: 'hadiahKotak3', type: 'cheat' }
         ]
     },
     hadiahKotak1: {
-        text: "🎉 Kamu membuka Kotak Kiri! Di dalamnya terdapat gulungan emas bertuliskan:\n\n'Keberuntungan Berlipat Ganda! Kamu akan dikelilingi oleh orang-orang baik dan hari-hari penuh senyuman di usiamu yang baru ini! Happy Birthday Adik Junior !!' 🌟✨",
-        illustration: "🛍️🌟✨",
+        text: " Kamu membuka Kotak Kiri! Di dalamnya terdapat gulungan emas bertuliskan:\n\n'Keberuntungan Berlipat Ganda! Kamu akan dikelilingi oleh orang-orang baik dan hari-hari penuh senyuman di usiamu yang baru ini! Happy Birthday Adik Junior !!' ",
+        illustration: "️",
         bgClass: "bg-gradient-to-br from-teal-950/40 via-slate-950 to-slate-950",
-        choices: [{ text: "Lanjutkan Langkah Terakhir 🏁", nextNode: 'theEndNode', type: 'primary' }]
+        choices: [{ text: "Lanjutkan Langkah Terakhir ", nextNode: 'theEndNode', type: 'primary' }]
     },
     hadiahKotak2: {
-        text: "🎉 Kamu membuka Kotak Tengah! Di dalamnya memancarkan cahaya pink lembut bertuliskan:\n\n'Energi Kebahagiaan Tak Terbatas! Semua impian, target, dan rencana besarmu tahun ini akan dimudahkan jalannya. Happy Birthday Adik Junior!!' 🎉🚀",
-        illustration: "🎁🎊🔮",
+        text: " Kamu membuka Kotak Tengah! Di dalamnya memancarkan cahaya pink lembut bertuliskan:\n\n'Energi Kebahagiaan Tak Terbatas! Semua impian, target, dan rencana besarmu tahun ini akan dimudahkan jalannya. Happy Birthday Adik Junior!!' ",
+        illustration: "",
         bgClass: "bg-gradient-to-br from-pink-950/40 via-slate-950 to-slate-950",
-        choices: [{ text: "Lanjutkan Langkah Terakhir 🏁", nextNode: 'theEndNode', type: 'primary' }]
+        choices: [{ text: "Lanjutkan Langkah Terakhir ", nextNode: 'theEndNode', type: 'primary' }]
     },
     hadiahKotak3: {
-        text: "🎉 Kamu membuka Kotak Kanan! Di dalamnya terdapat taburan bintang kecil berkilau bertuliskan:\n\n'Kedamaian Hati & Kesehatan fikiran! Jiwamu akan selalu tenang, tubuhmu akan selalu sehat bugar, dan harimu dipenuhi rasa syukur! Happy Birthday Adik Junior!!' 🌿🌻",
-        illustration: "🎀🌿✨",
+        text: " Kamu membuka Kotak Kanan! Di dalamnya terdapat taburan bintang kecil berkilau bertuliskan:\n\n'Kedamaian Hati & Kesehatan fikiran! Jiwamu akan selalu tenang, tubuhmu akan selalu sehat bugar, dan harimu dipenuhi rasa syukur! Happy Birthday Adik Junior!!' ",
+        illustration: "",
         bgClass: "bg-gradient-to-br from-emerald-950/40 via-slate-950 to-slate-950",
-        choices: [{ text: "Lanjutkan Langkah Terakhir 🏁", nextNode: 'theEndNode', type: 'primary' }]
+        choices: [{ text: "Lanjutkan Langkah Terakhir ", nextNode: 'theEndNode', type: 'primary' }]
     },
     theEndNode: {
-        text: "Terima kasih sudah bermain, \nSemoga kamu suka..😁\n\nSee you next time ✨ 👋 \n\n\n- MSH",
-        illustration: "✨🎬💫",
+        text: "Terima kasih sudah bermain, \nSemoga kamu suka..\n\nSee you next time   \n\n\n- MSH",
+        illustration: "",
         bgClass: "bg-gradient-to-br from-slate-950 via-purple-950/30 to-black",
         choices: [
-            { text: "Petualangan Selesai 🏁", type: 'whatsappSelesai' }
+            { text: "Petualangan Selesai ", type: 'whatsappSelesai' }
         ]
     },
     gameOver: {
-        text: "💥 GAME OVER! Nyawamu habis. Keberuntungan sedang tidak berpihak padamu kali ini. Ayo pulihkan tenaga dan coba lagi!",
-        illustration: "💀💔☠️",
+        text: " GAME OVER! Nyawamu habis. Keberuntungan sedang tidak berpihak padamu kali ini. Ayo pulihkan tenaga dan coba lagi!",
+        illustration: "️",
         bgClass: "bg-gradient-to-br from-red-950/50 via-slate-950 to-black",
         choices: [
-            { text: "Bangkit & Mulai Ulang 🔄", nextNode: 'welcome', resetInventory: true, fullHeal: true, type: 'danger' },
-            { text: "Minta Code 📞", type: 'cheat' }
+            { text: "Bangkit & Mulai Ulang ", nextNode: 'welcome', resetInventory: true, fullHeal: true, type: 'danger' },
+            { text: "Minta Code ", type: 'cheat' }
         ]
     }
 };
@@ -355,6 +357,17 @@ const choicesContainer = document.getElementById('choices-container');
 const playerItemElement = document.getElementById('player-item');
 const playerHpElement = document.getElementById('player-hp');
 const gameBox = document.getElementById('game-box');
+
+// Pemutar musik ruang santai (9 lagu).
+const ruangAudio = document.getElementById('ruang-audio');
+const musicPlayer = document.getElementById('music-player');
+const playlistLagu = Array.from({ length: 9 }, (_, index) => ({
+    title: `Lagu ${index + 1}`,
+    artist: 'Ruang Santai',
+    src: `lagu${index + 1}.mp3`
+}));
+let laguAktif = 0;
+
 
 const photoModal = document.getElementById('photo-modal');
 const closeModalBtn = document.getElementById('close-modal');
@@ -431,12 +444,15 @@ function stopAllMusic() {
     bgmHadiah.pause(); bgmHadiah.currentTime = 0;
     if (bgmSantai) { bgmSantai.pause(); bgmSantai.currentTime = 0; }
     if (bgmSantai1) { bgmSantai1.pause(); bgmSantai1.currentTime = 0; }
+    if (ruangAudio) { ruangAudio.pause(); ruangAudio.currentTime = 0; }
 }
 
 function updateHPDisplay() {
-    const fullHearts = '❤️'.repeat(playerHP);
-    const emptyHearts = '💔'.repeat(maxHP - playerHP);
+    // Nyawa selalu ditampilkan sebagai ikon hati; hati abu-abu menandakan nyawa yang hilang.
+    const fullHearts = '❤️'.repeat(Math.max(0, playerHP));
+    const emptyHearts = '🩶'.repeat(Math.max(0, maxHP - playerHP));
     playerHpElement.innerHTML = fullHearts + emptyHearts;
+    playerHpElement.setAttribute('aria-label', `Nyawa ${playerHP} dari ${maxHP}`);
 }
 
 function triggerScreenShake() {
@@ -637,7 +653,125 @@ function launchConfettiCelebration() {
 // ==========================================
 // 5. INTI LOGIKA ALUR CERITA (PERBAIKAN TIMING CONFETTI)
 // ==========================================
+
+// ==========================================
+// PEMUTAR MUSIK RUANG SANTAI
+// ==========================================
+function formatDurasi(detik) {
+    if (!Number.isFinite(detik)) return '0:00';
+    return `${Math.floor(detik / 60)}:${Math.floor(detik % 60).toString().padStart(2, '0')}`;
+}
+function renderPemutarMusik() {
+    if (!musicPlayer || !ruangAudio) return;
+    musicPlayer.innerHTML = `
+        <div class="music-shell">
+            <div class="music-overlay-head"><span>RUANG MUSIK</span><button id="music-exit" type="button">Keluar</button></div>
+            <div class="music-topline"><span class="music-eyebrow">NOW PLAYING</span><span class="music-live"><i></i> RUANG SANTAI</span></div>
+            <div class="music-main">
+                <div class="music-art" aria-hidden="true"><span></span></div>
+                <div class="music-track-info"><p class="music-label">Sedang diputar</p><h2 id="music-title">Lagu 1</h2><p id="music-artist">Ruang Santai</p></div>
+            </div>
+            <div class="music-progress-wrap"><input id="music-seek" class="music-seek" type="range" min="0" max="100" value="0" aria-label="Posisi lagu"><div class="music-times"><span id="music-current">0:00</span><span id="music-duration">0:00</span></div></div>
+            <div class="music-controls"><button id="music-prev" class="music-icon-btn" aria-label="Lagu sebelumnya">|◀</button><button id="music-play" class="music-play-btn" aria-label="Putar musik">▶</button><button id="music-next" class="music-icon-btn" aria-label="Lagu berikutnya">▶|</button></div>
+            <div class="music-bottom"><button id="playlist-toggle" class="playlist-toggle" type="button"> <span>Daftar Lagu</span> <b>9</b></button><span class="music-hint">Pilih lagu favoritmu</span></div>
+            <div id="music-playlist" class="music-playlist hidden"></div>
+        </div>`;
+    musicPlayer.querySelector('#music-exit').addEventListener('click', () => showStoryNode('tutupRuangMusik'));
+    const title = musicPlayer.querySelector('#music-title');
+    const artist = musicPlayer.querySelector('#music-artist');
+    const playButton = musicPlayer.querySelector('#music-play');
+    const seek = musicPlayer.querySelector('#music-seek');
+    const playlist = musicPlayer.querySelector('#music-playlist');
+
+    function renderDaftarLagu() {
+        playlist.innerHTML = '';
+        playlistLagu.forEach((lagu, index) => {
+            const item = document.createElement('button');
+            item.type = 'button';
+            item.className = `playlist-item ${index === laguAktif ? 'active' : ''}`;
+            const number = document.createElement('span');
+            number.className = 'playlist-number';
+            number.textContent = String(index + 1).padStart(2, '0');
+            const copy = document.createElement('span');
+            copy.className = 'playlist-copy';
+            const name = document.createElement('strong');
+            name.textContent = lagu.title;
+            const by = document.createElement('small');
+            by.textContent = lagu.artist;
+            copy.append(name, by);
+            const action = document.createElement('span');
+            action.className = 'playlist-action';
+            action.textContent = index === laguAktif && !ruangAudio.paused ? '' : '▶';
+            item.append(number, copy, action);
+            item.addEventListener('click', () => putarLagu(index));
+            playlist.appendChild(item);
+        });
+    }
+    function perbaruiLagu() {
+        title.textContent = playlistLagu[laguAktif].title;
+        artist.textContent = playlistLagu[laguAktif].artist;
+        playButton.textContent = ruangAudio.paused ? '▶' : 'Ⅱ';
+        renderDaftarLagu();
+    }
+    function putarLagu(index) {
+        laguAktif = (index + playlistLagu.length) % playlistLagu.length;
+        ruangAudio.src = playlistLagu[laguAktif].src;
+        ruangAudio.load();
+        ruangAudio.play().then(perbaruiLagu).catch(() => {
+            perbaruiLagu();
+            musicPlayer.querySelector('.music-hint').textContent =
+                `File ${playlistLagu[laguAktif].src} tidak ditemukan. Periksa nama file lagu.`;
+        });
+    }
+    musicPlayer.querySelector('#music-play').addEventListener('click', () => {
+        if (ruangAudio.paused) {
+            if (!ruangAudio.src) putarLagu(laguAktif);
+            else ruangAudio.play().then(perbaruiLagu).catch(() => {});
+        } else { ruangAudio.pause(); perbaruiLagu(); }
+    });
+    musicPlayer.querySelector('#music-prev').addEventListener('click', () => putarLagu(laguAktif - 1));
+    musicPlayer.querySelector('#music-next').addEventListener('click', () => putarLagu(laguAktif + 1));
+    musicPlayer.querySelector('#playlist-toggle').addEventListener('click', () => {
+        const akanDibuka = playlist.classList.contains('hidden');
+        playlist.classList.toggle('hidden');
+        if (akanDibuka) {
+            requestAnimationFrame(() => playlist.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
+        }
+    });
+    seek.addEventListener('input', () => {
+        if (Number.isFinite(ruangAudio.duration) && ruangAudio.duration > 0)
+            ruangAudio.currentTime = Number(seek.value) / 100 * ruangAudio.duration;
+    });
+    ruangAudio.addEventListener('timeupdate', () => {
+        if (Number.isFinite(ruangAudio.duration) && ruangAudio.duration > 0)
+            seek.value = ruangAudio.currentTime / ruangAudio.duration * 100;
+        musicPlayer.querySelector('#music-current').textContent = formatDurasi(ruangAudio.currentTime);
+    });
+    ruangAudio.addEventListener('loadedmetadata', () => {
+        musicPlayer.querySelector('#music-duration').textContent = formatDurasi(ruangAudio.duration);
+    });
+    ruangAudio.addEventListener('play', perbaruiLagu);
+    ruangAudio.addEventListener('pause', perbaruiLagu);
+    ruangAudio.addEventListener('ended', () => putarLagu(laguAktif + 1));
+    renderDaftarLagu();
+    perbaruiLagu();
+}
+
+
 function showStoryNode(nodeKey) {
+    if (nodeKey === 'bukaRuangMusik') {
+        const overlay = document.getElementById('music-player');
+        if (overlay) overlay.classList.remove('hidden');
+        renderPemutarMusik();
+        return;
+    }
+    if (nodeKey === 'tutupRuangMusik') {
+        if (ruangAudio) { ruangAudio.pause(); ruangAudio.currentTime = 0; }
+        const overlay = document.getElementById('music-player');
+        if (overlay) overlay.classList.add('hidden');
+        showStoryNode('ruangSantai');
+        return;
+    }
     // Halaman buku cerita dirender terpisah agar alur game utama tetap aman.
     if (nodeKey === 'halamanBukuCerita') {
         if (typeof window.renderHalamanBukuCerita === 'function') {
@@ -690,6 +824,8 @@ function showStoryNode(nodeKey) {
     }
 
     const node = storyNodes[nodeKey];
+    if (musicPlayer) musicPlayer.classList.add('hidden');
+    if (nodeKey === 'ruangSantai') { stopAllMusic(); }
     clearTimeout(typewriterTimeout);
     
     storyTextElement.innerHTML = "";
@@ -711,8 +847,7 @@ function showStoryNode(nodeKey) {
         bgScreen.className = `text-slate-100 min-h-screen font-sans flex flex-col justify-between select-none transition-all duration-700 ease-in-out ${node.bgClass}`;
     }
 
-    if (node.illustration) { storyImageElement.innerHTML = node.illustration; } 
-    else { storyImageElement.innerHTML = "🎮"; }
+    storyImageElement.textContent = node.room || "JOURNAL OF MEMORIES";
 
     if (node.item) { currentItem = node.item; playerItemElement.innerHTML = currentItem; }
 
@@ -728,10 +863,11 @@ function showStoryNode(nodeKey) {
     }
 
 
+    const teksBersih = String(node.text || '').replace(/\p{Extended_Pictographic}/gu, '');
     let i = 0;
     function typeWriter() {
-        if (i < node.text.length) {
-            let currentChar = node.text.charAt(i);
+        if (i < teksBersih.length) {
+            let currentChar = teksBersih.charAt(i);
             if (currentChar === '\n') { storyTextElement.innerHTML += '<br>'; } 
             else { storyTextElement.innerHTML += currentChar; }
             
@@ -746,7 +882,7 @@ function showStoryNode(nodeKey) {
                 passwordInput.placeholder = nodeKey === 'tekaTekiGerbang' ? "Contoh: 15041994" : "Ketik jawaban di sini...";
                 
                 const submitBtn = document.createElement('button');
-                submitBtn.innerHTML = "Konfirmasi Jawaban 🔑";
+                submitBtn.innerHTML = "Konfirmasi Jawaban ";
                 submitBtn.className = "w-full bg-gradient-to-r from-pink-600 to-purple-600 text-center px-4 py-3 rounded-lg border border-pink-400 transition-all duration-200 text-sm font-bold transform active:scale-95 text-white cursor-pointer btn-shimmer shadow-lg hover:brightness-110";
                 
                 submitBtn.addEventListener('click', () => {
@@ -763,7 +899,7 @@ function showStoryNode(nodeKey) {
                 choicesContainer.appendChild(submitBtn);
             } else if (nodeKey === 'endingSukses') {
                 const nextBtn = document.createElement('button');
-                nextBtn.innerHTML = "Baca ini ✉️";
+                nextBtn.innerHTML = "Baca ini ️";
                 nextBtn.className = "w-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 text-center px-5 py-3.5 rounded-xl border border-pink-300 transition-all duration-200 text-sm font-bold transform active:scale-95 text-white cursor-pointer btn-shimmer shadow-xl hover:scale-[1.01]";
                 nextBtn.addEventListener('click', () => {
                     photoModal.classList.remove('modal-active');
@@ -817,7 +953,7 @@ function showChoices(node, nodeKey) {
         if (choice.requiredItem && currentItem !== choice.requiredItem) return;
 
         const button = document.createElement('button');
-        button.innerHTML = choice.text;
+        button.textContent = String(choice.text || '').replace(/\p{Extended_Pictographic}/gu, '').trim();
         
         if (choice.type === 'primary') {
             button.className = "w-full bg-gradient-to-r from-pink-600 to-rose-600 text-center px-4 py-3 rounded-xl border border-pink-400/50 transition-all duration-200 text-sm font-bold transform hover:scale-[1.01] active:scale-95 text-white cursor-pointer shadow-md hover:brightness-110 btn-shimmer";
@@ -835,13 +971,13 @@ function showChoices(node, nodeKey) {
             const nomorWA = "6287783232328"; 
 
             if (nodeKey === 'gameOver' && choice.type === 'cheat') {
-                const teksPesan = "Hayy, aku kalah menebak kode nih... Minta  code rahasia buat pulihkan nyawa dong! 🥺👉👈";
+                const teksPesan = "Hayy, aku kalah menebak kode nih... Minta  code rahasia buat pulihkan nyawa dong! ";
                 window.open(`https://wa.me/${nomorWA}?text=${encodeURIComponent(teksPesan)}`, '_blank');
                 return;
             }
             
             if (nodeKey === 'theEndNode' && choice.type === 'whatsappSelesai') {
-                const teksSelesai = "Terima kasih telah menyelesaikan petualangan. Tulis sesuatu disini..📑✍️";
+                const teksSelesai = "Terima kasih telah menyelesaikan petualangan. Tulis sesuatu disini..️";
                 window.open(`https://wa.me/${nomorWA}?text=${encodeURIComponent(teksSelesai)}`, '_blank');
                 return;
             }
