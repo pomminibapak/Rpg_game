@@ -360,6 +360,7 @@ const gameBox = document.getElementById('game-box');
 
 // Pemutar musik ruang santai (9 lagu).
 const ruangAudio = document.getElementById('ruang-audio');
+if (ruangAudio) { ruangAudio.preload = 'auto'; ruangAudio.setAttribute('playsinline', ''); }
 const musicPlayer = document.getElementById('music-player');
 // Ubah title dan artist sesuai informasi asli setiap file MP3.
 // Nama file audio tetap lagu1.mp3 sampai lagu9.mp3 kecuali src diubah.
@@ -723,13 +724,37 @@ function renderPemutarMusik() {
     }
     function putarLagu(index) {
         laguAktif = (index + playlistLagu.length) % playlistLagu.length;
-        ruangAudio.src = playlistLagu[laguAktif].src;
+
+        // Gunakan URL absolut dari root website Vercel agar alamat MP3
+        // tidak salah jika halaman dibuka dari path/query tertentu.
+        const namaFile = playlistLagu[laguAktif].src.replace(/^\/+/, '');
+        const alamatLagu = new URL(namaFile, window.location.origin + '/').href;
+
+        ruangAudio.pause();
+        ruangAudio.src = alamatLagu;
+        ruangAudio.preload = 'auto';
         ruangAudio.load();
-        ruangAudio.play().then(perbaruiLagu).catch(() => {
+
+        // play() dipanggil langsung dari aksi klik pengguna (playlist/tombol),
+        // agar browser Android menganggapnya sebagai interaksi pengguna.
+        const janjiPutar = ruangAudio.play();
+        if (janjiPutar && typeof janjiPutar.then === 'function') {
+            janjiPutar.then(() => {
+                perbaruiLagu();
+                musicPlayer.querySelector('.music-hint').textContent = 'Sedang memutar lagu.';
+            }).catch((error) => {
+                perbaruiLagu();
+                const hint = musicPlayer.querySelector('.music-hint');
+                if (error && error.name === 'NotAllowedError') {
+                    hint.textContent = 'Tekan tombol Putar untuk mengizinkan audio.';
+                } else {
+                    hint.textContent = `Gagal memutar ${namaFile} (${error?.name || 'AudioError'}). Periksa koneksi atau file MP3.`;
+                }
+                console.error('Gagal memutar audio:', alamatLagu, error);
+            });
+        } else {
             perbaruiLagu();
-            musicPlayer.querySelector('.music-hint').textContent =
-                `File ${playlistLagu[laguAktif].src} tidak ditemukan. Periksa nama file lagu.`;
-        });
+        }
     }
     musicPlayer.querySelector('#music-play').addEventListener('click', () => {
         if (ruangAudio.paused) {
