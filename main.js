@@ -41,7 +41,7 @@ const storyNodes = {
         ]
     },
     welcome: {
-        text: "\n\nSebelum melanjutkan petualangan, ada pertanyaan untukmu..\n\n Suatu hari kamu pernah memberiku makanan ringan..",
+        text: "\n\nSebelum melanjutkan petualangan, ada pertanyaan untukmu..\n\n Suatu hari kamu pernah memberi makanan, apakah kamu masih ingat nama makanannya?",
         illustration: "️‍️<br><span class='text-xs text-slate-400 font-sans block mt-2'>[ Akses Terkunci ]</span>",
         isPasswordNode: true,
         passwordCorrectNode: 'sandiBenar',
@@ -49,7 +49,7 @@ const storyNodes = {
         bgClass: "bg-slate-950",
     },
     sandiBenar: {
-        text: "\nSelamat..\nJawaban benar..",
+        text: "\n Selamat, Jawaban kamu benar..",
         illustration: "<br><span class='text-sm text-pink-400 font-bold block mt-2'>AKSES DIBUKA!</span>",
         bgClass: "bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950",
         choices: [
@@ -57,7 +57,7 @@ const storyNodes = {
         ]
     },
     monoLog: {
-        text: "️Gerbang Memori yang Terkunci\n\nSelamat datang di sebuah ruang kecil berisikan petualangan, tempat di mana setiap sudutnya menyimpan potongan memori yang sengaja disimpan, khusus untukmu.\nDi depanmu ada ruangan penuh rahasia. Tugasmu sederhana,  jelajahi setiap sudutnya, hidupkan melodi, dan temukan petunjuk tersembunyi untuk menyelesaikan misi ini.\nDi balik gerbang utama yang terkunci, sesuatu akan mengejutkanmu..\nApakah kamu siap menyelesaikan misinya?",
+        text: "️Gerbang Memori yang Terkunci\n\nSelamat datang di sebuah ruang kecil berisikan petualangan, tempat di mana setiap sudutnya menyimpan potongan memori yang sengaja disimpan, khusus untukmu.\n\nDi depanmu ada ruangan penuh rahasia. Tugasmu sederhana,  jelajahi setiap sudutnya, hidupkan melodinya, dan temukan petunjuk tersembunyi untuk menyelesaikan misi ini.\n\nDi balik gerbang utama yang terkunci, sesuatu akan mengejutkanmu..\n\nApakah kamu siap menyelesaikan misinya?",
         illustration: "️",
         bgClass: "bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950",
         choices: [
@@ -66,7 +66,7 @@ const storyNodes = {
     },
     
     start: {
-        text: "Pada suatu hari kamu terbangun disebuah ruangan. Udara terasa dingin.\nDi depanmu ada beberapa jalan, tapi hati-hati, langkah yang salah bisa berakibat fatal.",
+        text: "Pada suatu hari kamu terbangun disebuah ruangan. Udara terasa dingin dan berbau besi.\n\nDi depanmu ada beberapa jalan, tapi hati-hati, langkah yang salah bisa berakibat fatal.",
         illustration: "️",
         bgClass: "bg-gradient-to-br from-slate-950 via-gray-900 to-slate-950",
         choices: [
@@ -77,7 +77,7 @@ const storyNodes = {
         ]
     },
     cariKunci: {
-        text: "Untuk Membuka gerbang kamu membutuhkan Kunci kuno.\nUntuk mencari kunci ada beberapa petunjuk di ruangan tertentu.\nCoba telusuri setiap ruangan dan temukan petunjuknya.\nSimpan kunci kedalam tas dan kembali ke gerbang utama.",
+        text: "Untuk Membuka gerbang kamu membutuhkan Kunci kuno.\nUntuk mencari kunci ada beberapa petunjuk di ruangan tertentu.\n\nCoba telusuri setiap ruangan dan temukan petunjuknya.\nSimpan kunci kedalam tas dan kembali ke gerbang utama.",
         illustration: "️️",
         bgClass: "bg-gradient-to-br from-slate-950 via-gray-900 to-slate-950",
         choices: [
@@ -135,7 +135,7 @@ const storyNodes = {
             { text: " Tekan Tombol Merah",
             type:'danger', nextNode: "jebakanDalam" },
             { text: " Tekan Tombol Hijau", nextNode: "jebakanZonk",
-            takeDamage:false, type:'danger'},
+             type:'danger'},
             { text: " Tekan Tombol Biru",
             type:'danger',
             nextNode: "jebakanZonk2" },
@@ -166,7 +166,7 @@ const storyNodes = {
         text: "*TIIIT... TIIIT... TIIIT!*\nAlarm berbunyi nyaring! Terdengar suara tawa misterius yang menggema di langit-langit, dan ruangan menjadi gelap gulita! Kamu panik dan pingsan karena ketakutan...\n(1 Nyawa hilang)",
         illustration: "",
         bgClass: "bg-gradient-to-br from-slate-950 via-gray-900 to-slate-950",
-        takeDamage:false, type:'danger',
+         type:'danger',
         choices: [
             { text: "Coba Bangkit Kembali️", nextNode: "ruangJebakan" }
         ]
@@ -202,21 +202,21 @@ const storyNodes = {
         text: "Saat kamu membuka kado, sesuatu yang tajam melompat! Kamu terpeleset dan jatuh terjerembab! Sakit sekali... \n(1 Nyawa Hilang).\n\n[Petunjuk]\n-Pergi ke gerbang utama, cari petunjuk lain-",
         illustration: "",
         bgClass: "bg-gradient-to-br from-red-950/30 via-slate-950 to-slate-950",
-        takeDamage: false,
+        
         choices: [{ text: "Bangun dan kembali ke tengah ruangan ‍️", nextNode: 'kamarMandiMisterius', type: 'secondary' }]
     },
     jebakanAir: {
         text: "Saat kamu mendekat, kabel listrik yang terkelupas di wastafel menyambar jarimu! BZZZT! Kamu terlempar ke dinding! \n(1 Nyawa Hilang).",
         illustration: "",
         bgClass: "bg-gradient-to-br from-red-950/30 via-slate-950 to-slate-950",
-        takeDamage: false,
+        
         choices: [{ text: "Merangkak kembali ke tengah ruangan ‍️", nextNode: 'kamarMandiMisterius', type: 'secondary' }]
     },
     jebakanCermin: {
         text: "Kamu berdiri di depan cermin aneh!, Tiba-tiba muncul tangan dari dalam cermin dan menarik kerah bajumu, dadamu menjadi sesak karena kaget! \n(1 Nyawa Hilang).\n\n[perunjuk]\n-Pergi ke gerbang utama dan cari petunjuk berikutnya-",
         illustration: "",
         bgClass: "bg-gradient-to-br from-purple-950/30 via-slate-950 to-slate-950",
-        takeDamage: false,
+        
         choices: [{ text: "Menjauh dari cermin dan kembali ke tengah ruangan ‍️", nextNode: 'start', type: 'secondary' }]
     },
     periksaLaci: {
@@ -242,14 +242,14 @@ const storyNodes = {
         text: "Kamu menekan tombol merah itu. TIT! Tiba-tiba lantai di bawahmu terbuka dan menyemburkan gas beracun! Kamu terbatuk-batuk hebat dan pandanganmu mengabur sebelum berhasil melompat mundur! (1 Nyawa Hilang).",
         illustration: "️",
         bgClass: "bg-gradient-to-br from-red-950/40 via-slate-950 to-slate-950",
-        takeDamage: false,
+        
         choices: [{ text: "Kembali berdiri ‍️", nextNode: 'pintuKeluar', type: 'secondary' }]
     },
     jebakanNaga: {
         text: "Saat kamu mendekati patung naga es, matanya menyala biru terang! Naga itu menghembuskan hawa es super dingin tepat ke arahmu! Tubuhmu membeku sesaat dan menjadi sangat lemas! \n(1 Nyawa Hilang).\n\n [Petunjuk]\n-Mendengarkan musik agar susana menjadi santai- disana ada petunjuk berikutnya.",
         illustration: "️",
         bgClass: "bg-gradient-to-br from-blue-950/50 via-slate-950 to-slate-950",
-        takeDamage: false,
+        
         choices: [{ text: "Mundur menjauhi naga‍️", nextNode: 'pintuKeluar', type: 'secondary' }]
     },
     tekaTekiGerbang: {
@@ -263,7 +263,7 @@ const storyNodes = {
     endingGagal: {
         text: "Kamu gagal mendobrak pintu. Penjaga gerbang menertawakanmu. Kamu harus mencoba lagi.\n(1 Nyawa hilang)\n\n[Petunjuk]\n-Cari tombol pintu besi dan masuk kedalamnya-",
         illustration: "",
-        takeDamage : false,
+        
         bgClass: "bg-gradient-to-br from-red-950/30 via-slate-950 to-slate-950",
         choices: [{ text: "Mundur kembali ke depan gerbang ‍️", nextNode: 'pintuKeluar', type: 'secondary' }]
     },
@@ -369,7 +369,7 @@ const playlistLagu = [
     { title: 'Judul Lagu 2', artist: 'Nama Penyanyi 2', src: 'lagu2.mp3' },
     { title: 'Judul Lagu 3', artist: 'Nama Penyanyi 3', src: 'lagu3.mp3' },
     { title: 'Judul Lagu 4', artist: 'Nama Penyanyi 4', src: 'lagu4.mp3' },
-    { title: 'magic', artist: 'Maroon-5 ', src: 'lagu5.mp3' },
+    { title: 'Judul Lagu 5', artist: 'Nama Penyanyi 5', src: 'lagu5.mp3' },
     { title: 'Judul Lagu 6', artist: 'Nama Penyanyi 6', src: 'lagu6.mp3' },
     { title: 'Judul Lagu 7', artist: 'Nama Penyanyi 7', src: 'lagu7.mp3' },
     { title: 'Judul Lagu 8', artist: 'Nama Penyanyi 8', src: 'lagu8.mp3' },
