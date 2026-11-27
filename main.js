@@ -369,7 +369,7 @@ const playlistLagu = [
     { title: 'Judul Lagu 2', artist: 'Nama Penyanyi 2', src: 'lagu2.mp3' },
     { title: 'Judul Lagu 3', artist: 'Nama Penyanyi 3', src: 'lagu3.mp3' },
     { title: 'Judul Lagu 4', artist: 'Nama Penyanyi 4', src: 'lagu4.mp3' },
-    { title: 'Judul Lagu 5', artist: 'Nama Penyanyi 5', src: 'lagu5.mp3' },
+    { title: 'magic', artist: 'Maroon-5 ', src: 'lagu5.mp3' },
     { title: 'Judul Lagu 6', artist: 'Nama Penyanyi 6', src: 'lagu6.mp3' },
     { title: 'Judul Lagu 7', artist: 'Nama Penyanyi 7', src: 'lagu7.mp3' },
     { title: 'Judul Lagu 8', artist: 'Nama Penyanyi 8', src: 'lagu8.mp3' },
