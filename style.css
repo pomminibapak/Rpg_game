@@ -234,3 +234,90 @@ body#bg-screen > div:first-child > div { background:#151515!important; border:1p
     #music-player .music-track-info h2 { font-size: 16px !important; }
     #music-player .music-controls { gap: 18px !important; }
 }
+
+
+/* ===== FIX FINAL: PLAYLIST SELALU TERLIHAT DAN TOMBOL RATA TENGAH ===== */
+#choices-container button {
+    text-align: center !important;
+    justify-content: center !important;
+}
+#music-player .music-shell {
+    max-height: calc(100dvh - 24px) !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+}
+#music-player .music-playlist {
+    display: block !important;
+    visibility: visible !important;
+    width: 100% !important;
+    max-height: min(38vh, 320px) !important;
+    min-height: 110px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-y !important;
+    scrollbar-width: thin;
+    border-top: 1px solid #493622;
+}
+#music-player .music-playlist.is-collapsed { display: none !important; }
+#music-player .playlist-item { text-align: left !important; }
+@media (max-width: 480px) {
+    #music-player { align-items: flex-start !important; padding-top: max(10px, env(safe-area-inset-top)) !important; padding-bottom: max(14px, env(safe-area-inset-bottom)) !important; }
+    #music-player .music-shell { margin-top: 0 !important; margin-bottom: 0 !important; }
+    #music-player .music-playlist { max-height: 36vh !important; min-height: 120px !important; }
+}
+
+
+/* ===== FIX SCROLL PEMUTAR MUSIK: SATU AREA SCROLL PENUH ===== */
+html.music-open, body.music-open { height: 100%; overflow: hidden !important; }
+#music-player {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 100500 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: 100% !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    padding: max(12px, env(safe-area-inset-top)) 12px max(22px, env(safe-area-inset-bottom)) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior-y: auto !important;
+    touch-action: pan-y !important;
+}
+#music-player.hidden { display: none !important; }
+#music-player .music-shell {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-width: 470px !important;
+    max-height: none !important;
+    height: auto !important;
+    margin: 0 auto 18px !important;
+    overflow: visible !important;
+    overscroll-behavior: auto !important;
+}
+#music-player .music-overlay-head {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 2 !important;
+    background: #141414 !important;
+    padding-top: 5px !important;
+}
+#music-player .music-playlist {
+    display: block !important;
+    width: 100% !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    touch-action: auto !important;
+    -webkit-overflow-scrolling: auto !important;
+    overscroll-behavior: auto !important;
+    padding-bottom: 10px !important;
+}
+#music-player .music-playlist.is-collapsed { display: none !important; }

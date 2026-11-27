@@ -41,11 +41,11 @@ const storyNodes = {
         ]
     },
     welcome: {
-        text: "\n\nSebelum melanjutkan petualangan, ada pertanyaan untukmu..\n\n Permen kopiko sore itu ditemani snack apa ya? (Pake - )",
+        text: "\n\nSebelum melanjutkan petualangan, ada pertanyaan untukmu..\n\n Siapakah yang memberimu game ini?",
         illustration: "️‍️<br><span class='text-xs text-slate-400 font-sans block mt-2'>[ Akses Terkunci ]</span>",
         isPasswordNode: true,
         passwordCorrectNode: 'sandiBenar',
-        correctPassword: "beng-beng",
+        correctPassword: "mislah",
         bgClass: "bg-slate-950",
     },
     sandiBenar: {
@@ -361,11 +361,19 @@ const gameBox = document.getElementById('game-box');
 // Pemutar musik ruang santai (9 lagu).
 const ruangAudio = document.getElementById('ruang-audio');
 const musicPlayer = document.getElementById('music-player');
-const playlistLagu = Array.from({ length: 9 }, (_, index) => ({
-    title: `Lagu ${index + 1}`,
-    artist: 'Ruang Santai',
-    src: `lagu${index + 1}.mp3`
-}));
+// Ubah title dan artist sesuai informasi asli setiap file MP3.
+// Nama file audio tetap lagu1.mp3 sampai lagu9.mp3 kecuali src diubah.
+const playlistLagu = [
+    { title: 'Judul Lagu 1', artist: 'Nama Penyanyi 1', src: 'lagu1.mp3' },
+    { title: 'Judul Lagu 2', artist: 'Nama Penyanyi 2', src: 'lagu2.mp3' },
+    { title: 'Judul Lagu 3', artist: 'Nama Penyanyi 3', src: 'lagu3.mp3' },
+    { title: 'Judul Lagu 4', artist: 'Nama Penyanyi 4', src: 'lagu4.mp3' },
+    { title: 'Judul Lagu 5', artist: 'Nama Penyanyi 5', src: 'lagu5.mp3' },
+    { title: 'Judul Lagu 6', artist: 'Nama Penyanyi 6', src: 'lagu6.mp3' },
+    { title: 'Judul Lagu 7', artist: 'Nama Penyanyi 7', src: 'lagu7.mp3' },
+    { title: 'Judul Lagu 8', artist: 'Nama Penyanyi 8', src: 'lagu8.mp3' },
+    { title: 'Judul Lagu 9', artist: 'Nama Penyanyi 9', src: 'lagu9.mp3' }
+];
 let laguAktif = 0;
 
 
@@ -674,7 +682,7 @@ function renderPemutarMusik() {
             <div class="music-progress-wrap"><input id="music-seek" class="music-seek" type="range" min="0" max="100" value="0" aria-label="Posisi lagu"><div class="music-times"><span id="music-current">0:00</span><span id="music-duration">0:00</span></div></div>
             <div class="music-controls"><button id="music-prev" class="music-icon-btn" aria-label="Lagu sebelumnya">|◀</button><button id="music-play" class="music-play-btn" aria-label="Putar musik">▶</button><button id="music-next" class="music-icon-btn" aria-label="Lagu berikutnya">▶|</button></div>
             <div class="music-bottom"><button id="playlist-toggle" class="playlist-toggle" type="button"> <span>Daftar Lagu</span> <b>9</b></button><span class="music-hint">Pilih lagu favoritmu</span></div>
-            <div id="music-playlist" class="music-playlist hidden"></div>
+            <div id="music-playlist" class="music-playlist"></div>
         </div>`;
     musicPlayer.querySelector('#music-exit').addEventListener('click', () => showStoryNode('tutupRuangMusik'));
     const title = musicPlayer.querySelector('#music-title');
@@ -731,9 +739,13 @@ function renderPemutarMusik() {
     });
     musicPlayer.querySelector('#music-prev').addEventListener('click', () => putarLagu(laguAktif - 1));
     musicPlayer.querySelector('#music-next').addEventListener('click', () => putarLagu(laguAktif + 1));
-    musicPlayer.querySelector('#playlist-toggle').addEventListener('click', () => {
-        const akanDibuka = playlist.classList.contains('hidden');
-        playlist.classList.toggle('hidden');
+    const playlistToggle = musicPlayer.querySelector('#playlist-toggle');
+    playlistToggle.setAttribute('aria-expanded', 'true');
+    playlistToggle.addEventListener('click', () => {
+        const akanDibuka = playlist.classList.contains('is-collapsed');
+        playlist.classList.toggle('is-collapsed', !akanDibuka);
+        playlistToggle.setAttribute('aria-expanded', String(akanDibuka));
+        playlistToggle.querySelector('span').textContent = akanDibuka ? 'Sembunyikan Daftar' : 'Daftar Lagu';
         if (akanDibuka) {
             requestAnimationFrame(() => playlist.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
         }
@@ -761,7 +773,13 @@ function renderPemutarMusik() {
 function showStoryNode(nodeKey) {
     if (nodeKey === 'bukaRuangMusik') {
         const overlay = document.getElementById('music-player');
-        if (overlay) overlay.classList.remove('hidden');
+        if (overlay) {
+            // Pindahkan overlay langsung ke body agar tidak terpotong oleh
+            // parent game-box/story-container yang memakai overflow hidden.
+            if (overlay.parentElement !== document.body) document.body.appendChild(overlay);
+            overlay.classList.remove('hidden');
+            overlay.scrollTop = 0;
+        }
         renderPemutarMusik();
         return;
     }
