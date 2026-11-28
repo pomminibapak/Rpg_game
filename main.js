@@ -877,7 +877,7 @@ function showStoryNode(nodeKey) {
     passwordError.classList.add('hidden');
 
     if (node.takeDamage) {
-        playerHP--;
+        //playerHP--;
         updateHPDisplay();
         triggerScreenShake();
         if (playerHP <= 0) {
